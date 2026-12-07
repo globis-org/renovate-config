@@ -25,5 +25,19 @@
     "every weekend"
   ],
   "minimumReleaseAge": "7 days",
-  "platformAutomerge": true
+  "platformAutomerge": true,
+  "packageRules": [
+    {
+      "description": [
+        "HashiCorp の CI からリリース署名鍵と Registry 同期トークンが流出した (2026-12-05) ため、収束するまで HashiCorp 製品の更新 PR は Dependency Dashboard での承認を必須にする",
+        "対象は terraform provider (hashicorp/aws 等)、Terraform 本体 (required_version / tfe_workspace / mise)、hashicorp/setup-terraform",
+        "HashiCorp が鍵のローテーションと影響調査の完了を公表したら、この rule を削除する"
+      ],
+      "matchPackageNames": [
+        "hashicorp/**",
+        "terraform"
+      ],
+      "dependencyDashboardApproval": true
+    }
+  ]
 }
