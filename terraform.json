@@ -32,15 +32,6 @@
       "commitMessageSuffix": "(terraform/{{ lookup (split packageFileDir '/') 1 }})",
       "groupName": "terraform states",
       "groupSlug": "tfstates"
-    },
-    {
-      "description": [
-        "Use flexible internalChecksFilter for terraform providers. Terraform Registry API does not provide releaseTimestamp, causing all versions to be marked as pending with the default timestamp-required behaviour. This prevents provider updates from ever being created.",
-        "NOTE: Renovate 44.x の terraform-provider datasource は releaseTimestampSupport = true (registry.terraform.io / registry.opentofu.org のみ)。この rule が今も必要かは要再検証"
-      ],
-      "matchManagers": ["terraform"],
-      "matchDepTypes": ["required_provider"],
-      "internalChecksFilter": "flexible"
     }
   ]
 }
